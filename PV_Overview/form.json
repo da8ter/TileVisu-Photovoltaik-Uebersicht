@@ -23,7 +23,7 @@
       "items": [
         {
           "type": "Label",
-          "caption": "All variables must have active logging. The tile reads the values of the current day from the archive. Unit = kWh."
+          "caption": "All variables must have active logging with the aggregation type Counter. The tile reads the values of the selected period from the archive. Unit = kWh."
         },
         {
           "type": "CheckBox",
@@ -66,7 +66,7 @@
               "name": "VerbrauchWert",
               "caption": "Consumption:",
               "validVariableTypes": [],
-              "visible": "",
+              "visible": true,
               "requiredLogging": 1
             },
             {

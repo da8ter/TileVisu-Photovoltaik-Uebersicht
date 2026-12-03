@@ -6,7 +6,7 @@
             "The Solar Panel Overview tile provides a quick overview of the usage of produced PV energy, consumption, import, and export. All source variables require active logging. Expected values: kWh. Daily consumption can optionally be calculated by the module. A battery storage is optionally supported.": "Die Kachel Photovoltaik Übersicht bietet einen schnellen Überblick über die Verwendung der erzeugten PV-Energie, Verbrauch, Import und Export. Alle Quellvariablen benötigen ein aktives Logging. Erwartete Werte: kWh. Der Tagesverbrauch kann optional durch das Modul berechnet werden. Ein Batteriespeicher wird optional unterstützt.",
             "Example of a fully configured tile": "Beispiel einer voll konfigurierten Kachel",
             "Production, consumption, export, import": "Produktion, Verbrauch, Export, Import",
-            "All variables must have active logging. The tile reads the values of the current day from the archive. Unit = kWh.": "Alle Variablen müssen ein aktives Logging haben. Die Kachel liest die Werte des aktuellen Tages aus dem Archiv. Einheit = kWh.",
+            "All variables must have active logging with the aggregation type Counter. The tile reads the values of the selected period from the archive. Unit = kWh.": "Alle Variablen müssen ein aktives Logging mit dem Aggregationstyp Zähler haben. Die Kachel liest die Werte des gewählten Zeitraums aus dem Archiv. Einheit = kWh.",
             "Calculate consumption (calculates the daily consumption from production, electricity purchase, etc.)": "Verbrauch berechnen (berechnet den Tagesverbrauch aus Produktion, Strombezug etc.)",
             "Production/Generation:": "Produktion/Erzeugung:",
             "Label Production/Generation:": "Label Produktion/Erzeugung:",
