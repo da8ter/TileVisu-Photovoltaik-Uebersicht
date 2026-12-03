@@ -44,6 +44,8 @@
             "Month": "Monat",
             "Year": "Jahr",
             "individually": "individuell",
+            "Period start": "Zeitraum Start",
+            "Period end": "Zeitraum Ende",
             "Display Time Period Button": "Button für Zeitraum einblenden",
             "Bars": "Balken",
             "Additional info": "Zusatzinfos",
