@@ -56,7 +56,7 @@ Standardmäßig sind alle Objekte in der Kachelansicht ausgeblendet. Sie werden 
 __Kacheldesign__
 Name     | Beschreibung
 -------- | ------------------
-Standard-Hintergrundbild|Ein-/Ausschalten des Standard-Hintergrundbildes.
+Standard-Hintergrundbild|Ein-/Ausschalten des Standard-Hintergrundbildes. Neue Instanzen starten ohne Bild und ohne Hintergrundfarbe; bestehende behalten ihre Einstellung.
 Hintergrundbild|Auswahl eines eigenen Medienobjekts als Hintergrund.
 Transparenz Bild|Einstellung der Transparenz des Hintergrundbildes, um es abzudunkeln oder farblich anzupassen. 
 Kachelhintergrundfarbe|Farbe des Kachelhintergrunds (wird nur bei eingestellter Bildtransparenz sichtbar)

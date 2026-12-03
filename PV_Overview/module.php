@@ -49,8 +49,10 @@ class TileVisuPhotovoltaikOverviewTile extends IPSModuleStrict
         //Kachellayout
         $this->RegisterPropertyInteger('bgImage', 0);
         $this->RegisterPropertyFloat('Bildtransparenz', 0.7);
+        // Neue Instanzen ohne Standardbild und ohne Hintergrundfarbe (-1 = durchsichtig). Bestehende Instanzen
+        // behalten ihre Werte: Symcon speichert auch Standardwerte mit.
         $this->RegisterPropertyInteger('Kachelhintergrundfarbe', -1);
-        $this->RegisterPropertyBoolean('BG_Off', true);
+        $this->RegisterPropertyBoolean('BG_Off', false);
         $this->RegisterPropertyInteger('SchriftfarbeBalken', 0xFFFFFF);
         $this->RegisterPropertyInteger('SchriftfarbeSub', 0xFFFFFF);
         $this->RegisterPropertyFloat('SchriftgroesseBalken', 1);

@@ -13,7 +13,7 @@ git diff --check
 `tests/module_test.php` prüft:
 
 - **Module Strict:** `strict_types`, `IPSModuleStrict`, alle Methoden voll typisiert, kein Variablenprofil, Datum/Uhrzeit-Darstellung für „Zeitraum Start/Ende“.
-- **Eigenschaften wie bisher:** dieselben 31 Eigenschaften mit Namen, Typen und Standardwerten wie im Stand `339b5fb` (1.0.5, aus der Git-Historie gelesen).
+- **Eigenschaften wie bisher:** dieselben 31 Eigenschaften mit Namen, Typen und Standardwerten wie im Stand `339b5fb` (1.0.5, aus der Git-Historie gelesen). Einzige Abweichung: `BG_Off` ist für neue Instanzen aus; `Kachelhintergrundfarbe` bleibt -1 (durchsichtig).
 - **Kernelstart, Referenzen, Abos:** vor `KR_READY` nichts, danach volles Update; keine Referenzen und Abos auf ID 0 oder auf die Zeitraum-Nummer.
 - **Rechnung:** Summen der Tagesaggregate je Zeitraum (Tag, Jahr, individuell), berechneter Verbrauch, Prozentwerte, ohne Archiv-Instanz und ohne Variablen nur Nullen.
 - **Payload:** Schlüssel und Reihenfolge des Voll-Updates, Transparenz-Marker `#FFFFFFFFFFFFFFFF`, übersetzte Zeitraum-Buttons, Maskierung des Start-Skripts, ungültiges UTF-8.

@@ -51,9 +51,13 @@ $actual = [];
 foreach ($m->properties as $name => $value) {
     $actual[$name] = [$m->propertyTypes[$name], $value];
 }
+// Einzige Abweichung: neue Instanzen starten ohne Standard-Hintergrundbild
+check($expected['BG_Off'] === ['boolean', true] && $actual['BG_Off'] === ['boolean', false], 'New instances: no default background image');
+unset($expected['BG_Off'], $actual['BG_Off']);
+check($actual['Kachelhintergrundfarbe'] === ['integer', -1], 'New instances: no background color (transparent)');
 ksort($expected);
 ksort($actual);
-check(count($expected) === 31 && $actual === $expected, '31 properties with the same names, types and defaults as ' . ALTSTAND);
+check(count($expected) === 30 && $actual === $expected, 'Other 30 properties with the same names, types and defaults as ' . ALTSTAND);
 check($m->attributes['Zeitraum'] === 1, 'Period attribute defaults to day');
 check(($m->variables['ZeitraumStart']['presentation']['PRESENTATION'] ?? '') === VARIABLE_PRESENTATION_DATE_TIME
     && ($m->variables['ZeitraumEnde']['presentation']['PRESENTATION'] ?? '') === VARIABLE_PRESENTATION_DATE_TIME,
@@ -192,10 +196,13 @@ check(count($m->updates) === 2, 'Changing the end in the custom period sends the
 // --- Bild-Hook ----------------------------------------------------------------------------------------------
 world();
 $m = tile(12600);
+check(snapshot($m)['image1'] === '', 'New instance: no background image');
+$m->properties['BG_Off'] = true;
 $m->ApplyChanges();
 check(str_starts_with(snapshot($m)['image1'], 'data:image/png;base64,'), 'Without a registered hook: data URI as before');
 $GLOBALS['hookAvailable'] = true;
 $m = tile(12600);
+$m->properties['BG_Off'] = true;
 check($m->hooks === ['pvoverviewimages/12600'], 'Hook registered per instance');
 $m->ApplyChanges();
 $url = snapshot($m)['image1'];
