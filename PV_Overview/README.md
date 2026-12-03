@@ -16,13 +16,14 @@ Support: https://community.symcon.de/t/html-kachelsammlung-bewohnerstatus-waerme
 
 ### 1. Funktionsumfang
 
-* Die "Photovoltaik-Übersicht Kachel" dient der Visualisierung von PV-Produktion, Export, Import, Eigenverbrauch inkl. Batteriespeicher für den aktuellen Tag. 
-* #### Wichtig: Alle Variablen benötigen ein aktives Logging und müssen werte als kWh bereitstellen. Die Kachel bezieht die aktuellen Tageswerte aus dem Archiv! Unterschiedliche Einheiten wie kWh und wH führen zu fehlerhaften Anzeigen.
+* Die "Photovoltaik-Übersicht Kachel" dient der Visualisierung von PV-Produktion, Export, Import, Eigenverbrauch inkl. Batteriespeicher für den aktuellen Tag oder, mit den Zeitraum-Buttons, für Woche, Monat, Jahr oder einen eigenen Zeitraum (Variablen „Zeitraum Start“ und „Zeitraum Ende“ der Instanz).
+* #### Wichtig: Alle Variablen benötigen ein aktives Logging mit dem Aggregationstyp „Zähler“ und müssen Werte als kWh bereitstellen. Die Kachel summiert die Tageswerte des gewählten Zeitraums aus dem Archiv! Unterschiedliche Einheiten wie kWh und Wh führen zu fehlerhaften Anzeigen.
+* Die Kachel rechnet neu, sobald sich eine der Variablen ändert; melden mehrere kurz nacheinander, einmal nach einer Sekunde Ruhe. Sie schickt nur geänderte Werte.
 * Wie bei all meinen Kacheln kann das Aussehen weitestgehend frei konfiguriert werden. Möglich sind eigene Hintergrundbilder (inkl. einstellbarer Transparenz), Hintergrundfarben und Schriftgrößen.
 
 ### 2. Voraussetzungen
 
-- IP-Symcon ab Version 7.1
+- Symcon ab Version 8.1
 
 ### 3. Software-Installation
 
@@ -33,7 +34,7 @@ https://github.com/da8ter/TileVisu-Photovoltaik-Uebersicht.git
 
 ### 4. Einrichten der Instanzen in IP-Symcon
 
- Unter 'Instanz hinzufügen' kann die Wallbox-Kachel mithilfe des Schnellfilters gefunden werden. (Suchbegriff: Photovoltaik, Übersicht, TileVisu oder Kachel)  
+ Unter 'Instanz hinzufügen' kann die Photovoltaik-Übersicht Kachel mithilfe des Schnellfilters gefunden werden. (Suchbegriff: Photovoltaik, Übersicht, TileVisu oder Kachel)  
 	- Weitere Informationen zum Hinzufügen von Instanzen in der [Dokumentation der Instanzen](https://www.symcon.de/service/dokumentation/konzepte/instanzen/#Instanz_hinzufügen)
 
 ### 5. Begriffsdefinition
@@ -49,7 +50,7 @@ https://github.com/da8ter/TileVisu-Photovoltaik-Uebersicht.git
 ### 6. Kachelkonfiguration
 
 Grundsätzlicher Hinweis:
-Standardmäßig sind alle Objekte in der Kachelansicht ausgeblendet. Sie werden nur angezeigt, wenn du sie entsprechend konfigurierst. Bitte beachte, dass nicht alle Änderungen an der Konfiguration automatisch in der Kachelansicht sichtbar sind. Sollten Änderungen nicht sofort erscheinen, lade bitte die Seite oder den iFrame neu.
+Standardmäßig sind alle Objekte in der Kachelansicht ausgeblendet. Sie werden nur angezeigt, wenn du sie entsprechend konfigurierst.
 
 
 __Kacheldesign__
@@ -59,7 +60,7 @@ Standard-Hintergrundbild|Ein-/Ausschalten des Standard-Hintergrundbildes.
 Hintergrundbild|Auswahl eines eigenen Medienobjekts als Hintergrund.
 Transparenz Bild|Einstellung der Transparenz des Hintergrundbildes, um es abzudunkeln oder farblich anzupassen. 
 Kachelhintergrundfarbe|Farbe des Kachelhintergrunds (wird nur bei eingestellter Bildtransparenz sichtbar)
-Eckenradius|Der Eckenradius der Balken in Pixel
+Eckenradius|Der Eckenradius der Balken und Buttons in Pixel
 
 __Balkendesign__
 Name     | Beschreibung
@@ -72,11 +73,15 @@ Farbe 1 Balken Eigenverbrauch|Farbe eins vom Balken-Farbverlauf für die Eingenv
 Farbe 2 Balken Eigenverbrauch|Farbe zwei vom Balken-Farbverlauf für die Eingenverbrauchsanzeige.
 Farbe 1 Balken Eigenproduktion|Farbe eins vom Balken-Farbverlauf für die Eigenproduktion.
 Farbe 2 Balken Eigenproduktion|Farbe zwei vom Balken-Farbverlauf für die Eigenproduktion.
+Button aktiv|Farbe des Buttons für den gewählten Zeitraum.
+Button inaktiv|Farbe der übrigen Zeitraum-Buttons.
+Schriftgrößen|Schriftgröße der Balken und der Zusatzinfos (in em).
+Button für Zeitraum einblenden|Blendet die Buttons Tag, Woche, Monat, Jahr und individuell unter den Balken ein.
 
 __Variable__
 Name     | Beschreibung
 -------- | ------------------
-Verbrauch berechnen|Berechnet den Tagesverbrauch aus PV-Produktion und Strombezug (import).
+Verbrauch berechnen|Berechnet den Verbrauch aus PV-Produktion, Export, Speicher und Strombezug (Import). Die Auswahl „Verbrauch“ ist dann ausgeblendet.
 Produktion/Erzeugung|Zählervariable für die PV-Produktion in kWh.
 Label Produktion/Erzeugung|Text der in der Kachel angezeigt werden soll.
 Enladung Speicher|Zählervariable für die aus einem Batteriespeicher entladenen kWh.
